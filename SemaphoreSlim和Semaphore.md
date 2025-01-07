@@ -1,3 +1,5 @@
+1. SemaphoreSlim比Semaphore更快，而且SemaphoreSlim的WaitAsync是非阻塞的！
+
 1. SemaphoreSlim
 轻量级：SemaphoreSlim是轻量级的，适用于大多数应用场景。它比Semaphore更快，因为它的内部实现更加简单和高效。
 无阻塞等待：SemaphoreSlim提供了一种非阻塞的方式等待信号量，即WaitAsync方法返回一个Task，允许你使用异步编程模型。
