@@ -9,6 +9,8 @@
 1. Thread.Sleep(1000):
 阻塞当前线程：Thread.Sleep(1000) 会阻塞当前线程 1 秒钟，期间线程无法执行任何其他任务。
 
+1. await Task.Delay(1000);   await 释放当前线程，然后.NET启动1 秒钟的计时器，时间结束后，.NET从线程池调用一个线程来执行后续任务
+
 ``` 
 Console.WriteLine("开始");
         Thread.Sleep(1000); // 阻塞当前线程1秒钟
@@ -25,4 +27,12 @@ Console.WriteLine("开始");
  Console.WriteLine("开始");
         Task.Delay(1000); // 不会等待1秒钟，只是启动一个任务
         Console.WriteLine("结束");
+```
+```
+Task.Run(() => 
+{ 
+    Console.WriteLine("开始");
+    await Task.Delay(1000); // 等待1秒钟，释放当前线程
+    Console.WriteLine("结束"); 
+});
 ```
