@@ -43,24 +43,24 @@ public async Task<string> ReadFileAsStringAsync(string filePath)
     }`
 
 
-async方法并不必须在另一个async方法中调用，但通常建议这样做以充分利用异步编程的优势。以下是详细解释：
+1. async方法并不必须在另一个async方法中调用，但通常建议这样做以充分利用异步编程的优势。以下是详细解释：
 
-在async方法中使用await调用：
+1. 在async方法中使用await调用：
 
-这是推荐的方式。在async方法中使用await关键字调用另一个async方法，可以确保代码的可读性和非阻塞特性。例如：
+1. 这是推荐的方式。在async方法中使用await关键字调用另一个async方法，可以确保代码的可读性和非阻塞特性。例如：
 
 `public async Task<string> GetDataAsync()
 {
     string result = await GetFileAsStringAsync("data.txt");
     return result;
 }`
-在非async方法中调用async方法：
+1. 在非async方法中调用async方法：
 
-虽然可以这样做，但需要使用同步方式等待异步操作完成，这可能会导致线程阻塞。例如：
+1. 虽然可以这样做，但需要使用同步方式等待异步操作完成，这可能会导致线程阻塞。例如：
 
 `public void GetFileContent()
 {
     string content = GetFileAsStringAsync("data.txt").Result;
     Console.WriteLine(content);
 }`
-使用Result或Wait()方法会阻塞当前线程，直到异步操作完成，这可能影响性能，尤其是在UI线程中。
+1. 使用Result或Wait()方法会阻塞当前线程，直到异步操作完成，这可能影响性能，尤其是在UI线程中。
