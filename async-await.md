@@ -2,20 +2,6 @@ async 方法：返回一个 Task 或 Task<TResult> 对象，表示异步操作�
 await 关键字：在调用异步方法时使用，暂停当前方法，直到异步操作完成。在此期间，当前线程可以执行其他任务。
 
 
-`public async Task<string> GetDataAsStringAsync()
-{
-    try
-    {
-        HttpClient client = new HttpClient();
-        string result = await client.GetStringAsync("https://api.example.com/data");
-        return result;
-    }
-    catch (Exception ex)
-    {
-        return $"Error: {ex.Message}";
-    }
-}
-`
 `
 public async Task<string> ReadFileAsStringAsync(string filePath)
 {
