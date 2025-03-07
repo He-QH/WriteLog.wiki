@@ -57,11 +57,10 @@ public async Task<string> GetDataAsync()
 在非async方法中调用async方法：
 
 虽然可以这样做，但需要使用同步方式等待异步操作完成，这可能会导致线程阻塞。例如：
-
+`
 public void GetFileContent()
 {
     string content = GetFileAsStringAsync("data.txt").Result;
     Console.WriteLine(content);
-}
+}`
 使用Result或Wait()方法会阻塞当前线程，直到异步操作完成，这可能影响性能，尤其是在UI线程中。
-`
