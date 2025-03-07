@@ -19,6 +19,6 @@
          int i=   test().Result;//同步执行test()，获取返回值
            
             Console.ReadKey();
-            
         }
-    }`
+    }
+`
