@@ -2,8 +2,7 @@ async 方法：返回一个 Task 或 Task<TResult> 对象，表示异步操作�
 await 关键字：在调用异步方法时使用，暂停当前方法，直到异步操作完成。在此期间，当前线程可以执行其他任务。
 
 
-`
-public async Task<string> ReadFileAsStringAsync(string filePath)
+`public async Task<string> ReadFileAsStringAsync(string filePath)
 {
     try
     {
@@ -17,8 +16,9 @@ public async Task<string> ReadFileAsStringAsync(string filePath)
     {
         return $"Error: {ex.Message}";
     }
-}
-public static async Task Main(string[] args)
+}`
+
+`public static async Task Main(string[] args)
     {
         string filePath = "example.txt"; // 替换为实际文件路径
         string content = await ReadFileAsStringAsync(filePath);
@@ -39,8 +39,7 @@ public static async Task Main(string[] args)
         {
             return $"Error: {ex.Message}";
         }
-    }
-`
+    }`
 
 `
 async方法并不必须在另一个async方法中调用，但通常建议这样做以充分利用异步编程的优势。以下是详细解释：
