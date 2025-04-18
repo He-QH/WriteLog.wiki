@@ -35,3 +35,15 @@
         }
     }
 ```
+  await TestAsync();
+  async Task TestAsync()
+  {
+     await Task.Run(() =>
+      {
+          for (int i = 0; i < 1000; i++)
+          {
+              Console.WriteLine(i);
+          }
+      });
+    
+  }
